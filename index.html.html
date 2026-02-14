@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Mitzy 🌻</title>
+
+  <style>
+    /* ====== FONDO QUE RESPIRA ====== */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+
+    background: linear-gradient(270deg,#ff9ec4,#ffd6a5,#cdb4db);
+    background-size:600% 600%;
+    animation:fondoRespira 18s ease infinite;
+}
+
+@keyframes fondoRespira{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ====== TEXTO ====== */
+h1{
+    font-size:2.5em;
+}
+
+p{
+    width:75%;
+    font-size:1.2em;
+    line-height:1.6em;
+    min-height:220px;
+}
+
+/* ====== FLORES ====== */
+svg{
+    width:260px;
+    margin-top:20px;
+}
+
+path, circle{
+    fill:none;
+    stroke:white;
+    stroke-width:2;
+    stroke-dasharray:1000;
+    stroke-dashoffset:1000;
+    animation:draw 4s linear forwards;
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0;}
+}
+
+/* ====== PARTÍCULAS ====== */
+.particula{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:flotar 3s linear forwards;
+}
+
+@keyframes flotar{
+    to{
+        transform:translateY(-120px) scale(0);
+        opacity:0;
+    }
+}
+
+/* ====== BOTÓN FINAL ====== */
+#final{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#d63384;
+    font-size:1em;
+    cursor:pointer;
+    box-shadow:0 0 12px rgba(255,255,255,0.6);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Corazones */
+.corazon{
+    position:absolute;
+    font-size:18px;
+    animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+    to{
+        transform:translateY(-300px);
+        opacity:0;
+    }
+}
+  </style>
+
+  
+</head>
+<body>
+  <h1>Hola Mitzy 🌻</h1>
+
+<p id="texto"></p>
+
+<svg id="flor" viewBox="0 0 200 200"></svg>
+
+<div id="final">
+    <h2>Con cariño… para ti en este día especial 🌻</h2>
+    <button onclick="corazones()">Gracias por verlo 💛</button>
+</div>
+
+  <script>
+    /* ====== TEXTO MÁQUINA ====== */
+const mensaje = `Un día como hoy no se puede pasar desapercibido…
+
+No te regalo flores físicas porque esas, con el tiempo, se marchitan.
+Prefiero regalarte estas flores que nacen de líneas y trazos…
+pero que representan algo que no se acaba: el cariño, los recuerdos
+y los momentos que siempre florecen.
+
+A veces las flores más bonitas no se pueden entregar en las manos,
+pero sí en los detalles que nacen del corazón.
+
+Para que nunca olvides que incluso en días grises…
+siempre pueden florecer cosas bonitas. 🌷`;
+
+let i=0;
+function escribir(){
+    if(i<mensaje.length){
+        texto.innerHTML+=mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,35);
+    }
+}
+escribir();
+
+/* ====== FLORES ====== */
+const flores=[
+
+/* ROSA */
+`<g>
+<path d="M100 60 C70 20,20 80,100 140 C180 80,130 20,100 60 Z"/>
+<path d="M100 140 L100 190"/>
+<path d="M100 170 C80 160,70 180,100 180"/>
+<path d="M100 170 C120 160,130 180,100 180"/>
+</g>`,
+
+/* GIRASOL */
+`<g>
+<circle cx="100" cy="90" r="18"/>
+<circle cx="100" cy="90" r="35" stroke-dasharray="4 6"/>
+<path d="M100 108 L100 190"/>
+</g>`,
+
+/* TULIPÁN */
+`<g>
+<path d="M100 60 C80 40,60 80,100 110 C140 80,120 40,100 60 Z"/>
+<path d="M100 110 L100 190"/>
+</g>`,
+
+/* ROSA BLANCA */
+`<g>
+<path d="M100 70 C75 40,40 90,100 135 C160 90,125 40,100 70 Z"/>
+<path d="M100 135 L100 190"/>
+</g>`
+];
+
+let index=0;
+const flor=document.getElementById("flor");
+
+function particulas(){
+    for(let i=0;i<18;i++){
+        const p=document.createElement("div");
+        p.className="particula";
+        p.style.left=(window.innerWidth/2)+"px";
+        p.style.top=(window.innerHeight/2+80)+"px";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),3000);
+    }
+}
+
+function animarFlor(){
+
+    flor.innerHTML=flores[index];
+
+    setTimeout(()=>{
+        particulas();
+        flor.innerHTML="";
+        index++;
+
+        if(index<flores.length){
+            animarFlor();
+        }else{
+            document.getElementById("final").style.display="flex";
+        }
+
+    },5000);
+}
+
+setTimeout(animarFlor,4000);
+
+/* ====== CORAZONES BOTÓN ====== */
+function corazones(){
+
+    for(let i=0;i<25;i++){
+        const c=document.createElement("div");
+        c.className="corazon";
+        c.innerHTML="❤️";
+        c.style.left=Math.random()*100+"vw";
+        c.style.bottom="0";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+}
+  </script>
+</body>
+</html>
